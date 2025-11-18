@@ -1,0 +1,114 @@
+Aarhus大学/ORG
+Baylor/ORG
+Baylor医学院/ORG
+Case Western Reserve University/ORG
+CaseWesternReserveUniversity/ORG
+Curtin大学/ORG
+日本东京国立国际医疗中心/ORG
+女子医科大学/ORG
+中山大学/ORG
+DouglasMentalHealthUniversityInstitute/ORG
+美国MD Anderson Cancer Center/ORG
+Duke University Medical Center/ORG
+UniversityofIllinoisatUrbanaCh aign/ORG
+DukeUniversityMedicalCenter/ORG
+Sylvester Comprehensive Cancer Centre/ORG
+IndianaandPurdueUniversityIndianapolisMedic/ORG
+美国ClevelandClinic/ORG
+Miller School of Medicine/ORG
+Emory大学医学院/ORG
+ESSEN大学/ORG
+JeffersonUniversity/ORG
+Loma Linda University/ORG
+Loma Linda大学/ORG
+Louis University School of Medicine/ORG
+MAINZ大学/ORG
+McGill University and Genome Quebec Innovation Centre/ORG
+Michigan大学/ORG
+Oslo大学/ORG
+Tomas Jefferson大学/ORG
+UMASS医学院/ORG
+University of Rochester Medical Center/ORG
+UnversitiyofLowa大学/ORG
+Washington University in St/ORG
+WashingtonUniversityinSt/ORG
+Yousei University Medical College/ORG
+安徽医科大学/ORG
+澳大利亚Charles Gordon 医院/ORG
+澳大利亚CharlesGordon/ORG
+澳大利亚Wollongong大学/ORG
+澳大利亚墨尔本Monash大学/ORG
+澳大利亚悉尼大糖尿病中心/ORG
+柏林自由大学Charité医学院/ORG
+比利时 Ghent University Hospital/ORG
+宾夕法尼亚大学/ORG
+产业医科大学/ORG
+丹麦Steno糖尿病中心/ORG
+德国 KLINIK KASSEL 医疗中心/ORG
+德国BONN大学/ORG
+德国Humboldt(洪堡)大学/ORG
+德国Humboldt（洪堡）大学/ORG
+德国wiesbaden州立医院/ORG
+德国Würzberg大学/ORG
+第三军医大学/ORG
+第四军医大学口腔医学院/ORG
+俄亥俄州立大学/ORG
+费城Thomas Jefferson University/ORG
+复旦大学上海医学院/ORG
+广州中山医科大学/ORG
+华西医科大学口腔医学院/ORG
+加拿大hompson Rivers University/ORG
+加拿大hompsonRiversUniversity/ORG
+加拿大McGill University的Centre for the study of Host Resistance/ORG
+加拿大多伦多大学/ORG
+美国 SUNY Upstate Medical University/ORG
+美国 University of Southern California/ORG
+美国AdvocateChristMedicalCenter/ORG
+美国Barrow Neurological Institute/ORG
+美国Case Western大学/ORG
+美国Cleveland Clinic/ORG
+美国EmoryUniversity/ORG
+美国GLS药理学实验室/ORG
+美国House耳研所/ORG
+美国Houston Methodist Hospital/ORG
+美国Loma Linda 大学/ORG
+美国Loma Linda大学/ORG
+美国MarylandUniversity/ORG
+美国MAYO Clinic/ORG
+美国Mayo Clinic医学中心/ORG
+美国MayoClinic医学中心/ORG
+美国MD Anderson Cancer Center/ORG
+美国MDAndersonCancerCenter/ORG
+美国Ohio州立大学/ORG
+美国University of Southern California/ORG
+美国UniversityofVirginia/ORG
+美国波士顿TUFTS医学中心/ORG
+美国达拉斯Medical Hospital/ORG
+美国达拉斯MedicalHospital/ORG
+美国加州大学旧金山分校/ORG
+美国加州大学旧金山分校医学中心/ORG
+美国堪萨斯大学医学院/ORG
+美国路易维尔大学/ORG
+美国纽约Hospital for Special Surgery/ORG
+美国纽约HospitalforSpecialSurgery/ORG
+美国匹滋堡大学/ORG
+美国圣路易斯华盛顿大学/ORG
+美国斯坦福大学/ORG
+美国威斯康辛大学医学院/ORG
+美国西奈山医学院/ORG
+美国亚利桑那大学/ORG
+密苏里大学医学院Ellis Fischel肿瘤中心/ORG
+密苏里大学医学院EllisFischel肿瘤中心/ORG
+牛津大学/ORG
+日本金泽医科大学/ORG
+斯坦福大学医院/ORG
+田纳西大学/ORG
+湘雅医学院/ORG
+牙科大学UMDNJ/ORG
+意大利Humanitas Research Hospital/ORG
+英国UniversityofStrathclyde/ORG
+约翰霍普金斯大学/ORG
+约翰霍普斯金大学/ORG
+约克大学/ORG
+临床医学/MAJOR
+肿瘤学/MAJOR

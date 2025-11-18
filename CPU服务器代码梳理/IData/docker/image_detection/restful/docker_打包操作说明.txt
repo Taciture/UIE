@@ -1,0 +1,65 @@
+1.编写DockerFile文件
+2.将需要打包的文件与DockerFile放于同目录下
+3.设置python环境变量或是conda环境变量
+4.如果是web服务器需要暴露端口,#例如：EXPOSE 6000
+5.需要启动服务#不要使用CMD 需要使用ENTRYPOINT
+  例如：ENTRYPOINT  ["python", "/opt/restful/image_detection.py"]
+6.生成镜像
+  cd 
+  docker build -t image_detection:1.0 ./
+6.设定tag,
+  例如：docker tag image_detection:1.0  harbor.pharmbrain.com/algorithm/image_detection:1.0
+  docker tag image_detection:1.2 harbor.pharmbrain.com/algorithm/image_detection:1.2
+7.登录harbor
+  
+  ##需设置host
+  vi /etc/hosts
+  加入
+  192.168.1.236 harbor.pharmbrai
+  执行命令
+  docker login https://harbor.pharmbrain.com/
+  user:makun
+  password:RgIm3g7hopgv
+  
+8.push镜像
+  docker push harbor.pharmbrain.com/algorithm/image_detection:1.0
+将python文件写入容器  
+  docker cp /home/docker/image/notebooks/notebooks/IData/docker/image_detection/restful/image_detection.py image_detection:/opt/restful/
+ #方案1（官方删除无用镜像方案）
+ 
+ docker image prune -a
+ 方案2
+ docker stop $(docker ps -a | grep "Exited" | awk "{print $1}") #停止容器
+ docker rm   $(docker ps -a | grep "Exited" | awk "{print $1}") #删除容器
+ docker rmi $(docker images | grep "none" | awk "print") #删除镜像
+ ##清除none镜像
+ docker rmi -f $(docker images | grep "<none>" | awk "{print $3}")
+ 
+ docker commit -a "kun ma" 16b729edbf6d image_detection:1.2
+ 
+curl -X POST http://localhost:9000/detection/api/v1/detectionImage -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/cc74834a387702301801732566/sampleSnapshot/sampleSnapshot_134061_3.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/790a5ebc387702301797969216/sampleSnapshot/sampleSnapshot_134061_11.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/f9a5350d387702301805470197/sampleSnapshot/sampleSnapshot_134061_26.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/cc74834a387702301801732566/sampleSnapshot/sampleSnapshot_134061_1.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/896cf3e7387702301919242350/sampleSnapshot/sampleSnapshot_134061_33.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/896cf3e7387702301919242350/sampleSnapshot/sampleSnapshot_134061_35.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/5a22b578387702300885590585/sampleSnapshot/sampleSnapshot_133407_4.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/5a22b578387702300885590585/sampleSnapshot/sampleSnapshot_133407_10.jpg"]}'
+
+
+curl -X POST http://localhost:9000/detection/api/v1/detectionImage -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/790a5ebc387702301797969216/sampleSnapshot/sampleSnapshot_134061_11.jpg"]}'
+
+curl -X POST http://localhost:9000/detection/api/v1/detectionImage -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/cc74834a387702301801732566/sampleSnapshot/sampleSnapshot_134061_3.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/790a5ebc387702301797969216/sampleSnapshot/sampleSnapshot_134061_11.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/896cf3e7387702301919242350/sampleSnapshot/sampleSnapshot_134061_33.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/5a22b578387702300885590585/sampleSnapshot/sampleSnapshot_133407_10.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/5a22b578387702300885590585/sampleSnapshot/sampleSnapshot_133407_8.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/896cf3e7387702301919242350/sampleSnapshot/sampleSnapshot_134061_35.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/f9a5350d387702301805470197/sampleSnapshot/sampleSnapshot_134061_26.jpg"]}'
+
+curl -X POST http://localhost:6000/detection/api/v1/detectionImage -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/cc74834a387702301801732566/sampleSnapshot/sampleSnapshot_134061_3.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/790a5ebc387702301797969216/sampleSnapshot/sampleSnapshot_134061_11.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/896cf3e7387702301919242350/sampleSnapshot/sampleSnapshot_134061_33.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/5a22b578387702300885590585/sampleSnapshot/sampleSnapshot_133407_10.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/5a22b578387702300885590585/sampleSnapshot/sampleSnapshot_133407_8.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/896cf3e7387702301919242350/sampleSnapshot/sampleSnapshot_134061_35.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/f9a5350d387702301805470197/sampleSnapshot/sampleSnapshot_134061_26.jpg"]}'
+
+curl -X POST http://localhost:6000/detection/api/v1/detectionImage -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/f9a5350d387702301805470197/sampleSnapshot/sampleSnapshot_134061_11.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/cc74834a387702301801732566/sampleSnapshot/sampleSnapshot_134061_1.jpg"]}'
+
+curl -X POST http://localhost:9000/detection/api/v1/detectionImage -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/f9a5350d387702301805470197/sampleSnapshot/sampleSnapshot_134061_11.jpg","http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/cc74834a387702301801732566/sampleSnapshot/sampleSnapshot_134061_1.jpg"]}'
+
+,"http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/f9a5350d387702301805470197/sampleSnapshot/sampleSnapshot_134061_11.jpg"
+
+curl -X POST http://localhost:9000/detection/api/v1/detectionImage -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/cc74834a387702301801732566/sampleSnapshot/sampleSnapshot_134061_3.jpg]}'
+
+curl -X POST http://localhost:9000/detection/api/v1/detectionBlackWhite -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/f9a5350d387702301805470197/sampleSnapshot/sampleSnapshot_134061_11.jpg"]}'
+
+curl -X POST http://localhost:9000/detection/api/v1/detectionImage -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/cc74834a387702301801732566/sampleSnapshot/sampleSnapshot_134061_3.jpg"]}'
+
+curl -X POST http://localhost:9000/detection/api/v1/detectionImage -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/cc74834a387702301801732566/sampleSnapshot/sampleSnapshot_134061_1
+
+curl -X POST http://localhost:9000/detection/api/v1/detectionBlackWhite -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/896cf3e7387702301919242350/sampleSnapshot/sampleSnapshot_134061_35.jpg"]}'
+
+curl -X POST http://localhost:6000/detection/api/v1/detectionImage -H "Content-Type: application/json" -d '{"imageUrls":["http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/896cf3e7387702301919242350/sampleSnapshot/sampleSnapshot_134061_35.jpg"]}'

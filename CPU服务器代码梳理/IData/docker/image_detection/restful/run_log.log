@@ -1,0 +1,7 @@
+[INFO] 2022-08-03 09:15:53,677 [<ipython-input-1-be923e05fc22>:223, detection] Requesting the following:/detection/api/v1/detectionImage
+[INFO] 2022-08-03 09:15:53,678 [<ipython-input-1-be923e05fc22>:230, detection] meetingId:15700975828,imageUrls:1
+[INFO] 2022-08-03 09:15:58,625 [<ipython-input-1-be923e05fc22>:239, detection] result:{'imageUrl': 'http://1302336623.vod2.myqcloud.com/2539cb3fvodtransbj1302336623/bbe7a393387702304156265748/sampleSnapshot/sampleSnapshot_133407_4.jpg', 'isEffective': True, 'isDownload': True}
+[INFO] 2022-08-03 09:15:58,626 [<ipython-input-1-be923e05fc22>:250, detection] 耗时: 4.95秒
+[INFO] 2022-08-03 09:15:58,626 [wsgi.py:196, _log] 200 POST /detection/api/v1/detectionImage (127.0.0.1) 4949.91ms
+5秒
+200 POST /detection/api/v1/detectionImage (127.0.0.1) 4949.91ms

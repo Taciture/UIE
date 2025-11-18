@@ -1,0 +1,8 @@
+opencv-contrib-python==4.5.2.52
+opencv-python==4.2.0.32
+#opencv-python==4.4.0.40
+Flask==1.1.1
+Flask-RESTful==0.3.8
+flasgger==0.9.5
+tornado==6.1
+tqdm==4.42.1

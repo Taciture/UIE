@@ -1,0 +1,1 @@
+nohup python -u /opt/restful/image_detection.py > restful.log 2>&1 &

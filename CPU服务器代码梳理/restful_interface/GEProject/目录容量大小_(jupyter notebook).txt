@@ -1,0 +1,32 @@
+ AI_DOCUMENT                  25 M
+'BERT-BiLSTM-CRF-NER-master(3)'   14G
+GE                                         462M 
+GE_PROJECT                          947M
+GenderRecognition                32M
+IMG_PROCESS                        36G
+Label                                      3.3G
+Lookup                                   26M
+OCR                                       58M
+OneCustomerID                      37G
+PDF_Parse                               21M
+PotentialDoctor                       239M
+RecommendationSystem         12G
+SPO_EXTRCT                            3.7G
+ SalesPredict                             1.3M
+TextCNN_for_classification       428M 
+bert-master                             976M
+bert-master.zip                        9.9M
+binary_classification_keras        1.2M
+common                                  1.5M 
+deepspeech2                            61G
+deepspeech2-windows-python3-master 588k
+diseaseClassify_bert_cnn          419m
+doctor_title_and_post               48k
+doctor_work                            156m
+extract_info_from_hospital        189M
+restful_interface                        315M
+tag_extraction                          177m
+other                                         28K 
+
+
+

@@ -1,0 +1,1 @@
+curl -X POST --header "Content-Type: application/json" --header "Accept: application/json" "http://192.168.1.137:5000/download_extraction_text/NEW_HP"

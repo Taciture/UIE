@@ -1,0 +1,8 @@
+启动supervisord
+$supervisord -c /etc/idata_restful.conf
+更新新的配置到supervisord
+$supervisorctl update
+启动某个进程(program_name=你配置中写的程序名称)
+$supervisorctl start idata_restful
+查看状态
+supervisorctl status

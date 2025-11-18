@@ -1,0 +1,9 @@
+FROM harbor.pharmbrain.com/algorithm/kettle:1.0
+
+RUN apt-get --allow-releaseinfo-change update && apt-get install cron -y && service cron start                          #启动crontab
+RUN echo '* 6 * * * sh carte.sh pwd/carte-config-master-8080.xml  >> /opt/pentaho/data-integration/log/run_log.log 2>&1 &' | crontab
+EXPOSE 8081
+
+ENTRYPOINT  ["sh", "carte.sh pwd/carte-config-master-8080.xml"]
+
+# docker run -it -v /root/save:/opt/pentaho/data-integration/save --name kettle -p=8081:8081 4d9e775938e4 /bin/bash
